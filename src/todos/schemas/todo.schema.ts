@@ -10,7 +10,7 @@ export class Todo {
   @Prop()
   description?: string;
 
-  @Prop({ required: true })
+  @Prop({ required: true , default: false })
   status!: boolean;
 
   @Prop()

@@ -1,4 +1,15 @@
 import { PartialType } from '@nestjs/mapped-types';
 import { CreateUserDto } from './create-user.dto';
-
-export class UpdateUserDto extends PartialType(CreateUserDto) {}
+import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+export class UpdateUserDto extends PartialType(CreateUserDto) {
+   @IsString()
+   user_name!: string;
+    
+   @IsEmail()
+   @IsNotEmpty()
+   email!: string;
+    
+   @IsString()
+   @IsNotEmpty()
+   password!: string;     
+}
