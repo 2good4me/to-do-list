@@ -45,5 +45,9 @@ export class UsersService {
     return `This action removes a #${id} user`;
   }
 
+  findUserByEmail(email: string) {
+    return this.userModel.findOne({ email });
+  }
+
   
 }
