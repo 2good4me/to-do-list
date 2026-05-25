@@ -24,10 +24,14 @@ export class TodosService {
     return `This action returns a #${id} todo`;
   }
 
-  update(id: number, updateTodoDto: UpdateTodoDto) {
-    return `This action updates a #${id} todo`;
+  async update(id: string, updateTodoDto: UpdateTodoDto) {
+    const todo = await this.todoModel.findOne({_id: id});
+    if(!todo) return "có todo lz nào như thế đâu";
+    else{
+      await this.todoModel.updateOne({_id:id}, updateTodoDto )
+    }
+    return `Updated to do successful`;
   }
-
   remove(id: number) {
     return `This action removes a #${id} todo`;
   }
