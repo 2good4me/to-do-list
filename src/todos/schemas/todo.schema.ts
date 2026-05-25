@@ -13,7 +13,10 @@ export class Todo {
   @Prop({ required: true , default: false })
   status!: boolean;
 
-  @Prop()
-  createBy?: object;
+  @Prop({type: Object})
+  createBy?: {
+    id: string;
+    email: string;
+  }
 }
 export const TodoSchema = SchemaFactory.createForClass(Todo);
