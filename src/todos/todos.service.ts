@@ -15,8 +15,9 @@ export class TodosService {
     return todo;
   }
 
-  findAll() {
-    return `This action returns all todos`;
+  async findAll(id: string) {
+    const user = await this.todoModel.find({"createBy.id": id});
+    return user;
   }
 
   findOne(id: number) {

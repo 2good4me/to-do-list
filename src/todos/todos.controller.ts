@@ -23,8 +23,8 @@ export class TodosController {
   }
 
   @Get()
-  findAll() {
-    return this.todosService.findAll();
+  findAll(@Request() req) {
+    return this.todosService.findAll(req.user.userId);
   }
 
   @Get(':id')
