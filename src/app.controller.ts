@@ -14,6 +14,6 @@ export class AppController {
 
   @Get('profile')
   getProfile(@Request() req) {
-    return req.user;
+    return this.appService.getProfile(req.user);
   }
 }
